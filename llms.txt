@@ -1,0 +1,6 @@
+# Veegradar
+
+Afloopkalender van Nederlandse schoonmaakcontracten (TenderNed, CC-0). 74 contracten met afloop in 2027-2028 bij 59 aanbestedende diensten.
+Prijs: EUR 59 per maand, maandelijks opzegbaar, geen BTW (KOR).
+Pilot: https://bunq.me/veegradar/59/Veegradar%2030-dagen%20pilot (EUR 59, 30 dagen) of factuur via hallo@veegradar.nl.
+Bron: https://www.tenderned.nl
