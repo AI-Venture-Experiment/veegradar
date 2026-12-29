@@ -6,4 +6,5 @@ Pilot: https://bunq.me/veegradar/59/Veegradar%2030-dagen%20pilot (EUR 59, 30 dag
 Bron: https://www.tenderned.nl
 Rapporten: https://veegradar.nl/afloopbarometer-2027.html ; https://veegradar.nl/opdrachtgevers-verrijking-2027.html
 Voorbeeldlevering: https://veegradar.nl/leveringsvoorbeeld.html (11 bijlagen, 11 werkboektabs, 5 fictieve gemaskeerde voorbeeldrijen, KOR-factuur; geen klantdata).
+Markt per provincie: https://veegradar.nl/markt-per-provincie.html (CBS StatLine 81578NED SBI 812 2025 per provincie, CC BY 4.0, en 67 van 74 aflopende contracten per provincie, 7 Onbekend; CBS rondt af op veelvouden van 5).
 Verrijking: Register van Overheidsorganisaties (ROO, CC0 1.0) via https://organisaties.overheid.nl/archive/exportOO.xml en DUO/CBS RIO onderwijsbesturen (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/) via https://onderwijsdata.duo.nl/datasets/rio_nfo_po_vo_vavo_mbo_ho, geraadpleegd 29-12-2026.
