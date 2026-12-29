@@ -163,6 +163,7 @@ section {
   border-top: 2px solid var(--vg-ink);
 }
 section.plain { border-top: 1px solid var(--vg-ink); }
+.legal .plain p, .legal .plain li { max-width: 70ch; }
 .crumbs {
   margin: 22px 0 0;
   color: var(--vg-muted);
