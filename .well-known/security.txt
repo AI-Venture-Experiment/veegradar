@@ -1,0 +1,4 @@
+Contact: mailto:hallo@veegradar.nl
+Canonical: https://veegradar.nl/.well-known/security.txt
+Preferred-Languages: nl, en
+Expires: 2027-06-29T00:00:00.000Z
