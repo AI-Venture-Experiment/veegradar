@@ -19,7 +19,7 @@ nav.topnav a{text-decoration:none;border-bottom:1px solid transparent}
 nav.topnav a:hover{border-bottom-color:var(--ink)}
 .kicker{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
-h1.display{font-size:clamp(2.2rem,5.4vw,4.3rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 18px;font-weight:700}
+h1.display{font-size:clamp(2.2rem,5.4vw,4.3rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 18px;font-weight:700;overflow-wrap:anywhere;hyphens:auto}
 h1.display em{font-style:italic;color:var(--accent)}
 .hero{padding:54px 0 30px;display:grid;grid-template-columns:1.45fr .9fr;gap:44px;align-items:end}
 .lede{font-size:1.18rem;max-width:46ch;margin:0 0 22px}
