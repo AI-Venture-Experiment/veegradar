@@ -2,9 +2,9 @@
 
 Afloopkalender van Nederlandse schoonmaakcontracten (TenderNed, CC-0). 74 contracten met afloop in 2027-2028 bij 59 aanbestedende diensten.
 Prijs: EUR 59 per maand, maandelijks opzegbaar, geen BTW (KOR).
-Pilot: https://veegradar.nl/pilot-aanvragen.html (EUR 59, 30 dagen) of factuur via hallo@veegradar.nl.
+Pilot: https://veegradar.nl/pilot-aanvragen/ (EUR 59, 30 dagen) of factuur via hallo@veegradar.nl.
 Bron: https://www.tenderned.nl
-Rapporten: https://veegradar.nl/afloopbarometer-2027.html ; https://veegradar.nl/opdrachtgevers-verrijking-2027.html
-Voorbeeldlevering: https://veegradar.nl/leveringsvoorbeeld.html (11 bijlagen, 11 werkboektabs, 5 fictieve gemaskeerde voorbeeldrijen, KOR-factuur; geen klantdata).
-Markt per provincie: https://veegradar.nl/markt-per-provincie.html (CBS StatLine 81578NED SBI 812 2025 per provincie, CC BY 4.0, en 67 van 74 aflopende contracten per provincie, 7 Onbekend; CBS rondt af op veelvouden van 5).
+Rapporten: https://veegradar.nl/afloopbarometer-2027/ ; https://veegradar.nl/opdrachtgevers-verrijking-2027/
+Voorbeeldlevering: https://veegradar.nl/leveringsvoorbeeld/ (11 bijlagen, 11 werkboektabs, 5 fictieve gemaskeerde voorbeeldrijen, KOR-factuur; geen klantdata).
+Markt per provincie: https://veegradar.nl/markt-per-provincie/ (CBS StatLine 81578NED SBI 812 2025 per provincie, CC BY 4.0, en 67 van 74 aflopende contracten per provincie, 7 Onbekend; CBS rondt af op veelvouden van 5).
 Verrijking: Register van Overheidsorganisaties (ROO, CC0 1.0) via https://organisaties.overheid.nl/archive/exportOO.xml en DUO/CBS RIO onderwijsbesturen (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/) via https://onderwijsdata.duo.nl/datasets/rio_nfo_po_vo_vavo_mbo_ho, geraadpleegd 29-12-2026.
