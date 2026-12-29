@@ -23,6 +23,8 @@
     var td2=document.createElement('td');td2.textContent=r.province;
     var td3=document.createElement('td');td3.textContent=r.cpv_category;
     var td4=document.createElement('td');var qq=document.createElement('span');qq.className='quarter';qq.textContent=r.expiry_quarter;td4.appendChild(qq);
+    if(r.expiry_basis_label){var bd=document.createElement('div');bd.className='small';bd.textContent=r.expiry_basis_label;td4.appendChild(bd);}
+    if(r.successor_status){var sd=document.createElement('div');var sb=document.createElement('span');sb.className='badge successor';sb.textContent=r.successor_status;if(r.successor_notice_id){sb.setAttribute('data-successor-notice',r.successor_notice_id);}sd.appendChild(sb);td4.appendChild(sd);}
     var td5=document.createElement('td');
     if(r.sample){td5.textContent=r.incumbent||'';}else{td5.appendChild(cellLock());}
     var td6=document.createElement('td');td6.className='num';

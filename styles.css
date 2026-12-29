@@ -375,6 +375,11 @@ th.num,
 tr.sample { background: #EDF0E4; }
 .tablewrap--register tbody tr.sample { box-shadow: inset 3px 0 var(--vg-olive); }
 .badge { border: 1px solid var(--vg-ink); }
+.badge.successor {
+  border-color: var(--vg-ink);
+  background: var(--vg-ink);
+  color: var(--vg-paper);
+}
 .scroll-note {
   display: none;
   margin: 0 0 8px;
