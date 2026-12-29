@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 88 88" role="img" aria-labelledby="title desc">
+  <title id="title">Veegradar</title>
+  <desc id="desc">Vereenvoudigd V-signaal voor kleine formaten.</desc>
+  <rect width="88" height="88" fill="#17150F"/>
+  <path fill="#F3ECDC" d="M10.00 27h17L50.00 71h-17z"/>
+  <path fill="#D9532E" d="M33 71L62.27 15h17L50 71z"/>
+</svg>

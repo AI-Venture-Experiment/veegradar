@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88" role="img" aria-labelledby="title desc">
+  <title id="title">Veegradar</title>
+  <desc id="desc">Een V in een registerkader: de linkerarm bestaat uit contractregels, de rode rechterarm is het afloopsignaal.</desc>
+  <rect width="88" height="88" fill="#17150F"/>
+  <path fill="#F3ECDC" d="M10.00 27h17L30.92 34.5h-17zM15.75 38h17L36.67 45.5h-17zM21.50 49h17L42.42 56.5h-17zM27.25 60h17L50.00 71h-17z"/>
+  <path fill="#D9532E" d="M33 71L62.27 15h17L50 71z"/>
+</svg>

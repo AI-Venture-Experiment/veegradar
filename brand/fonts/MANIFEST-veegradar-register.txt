@@ -1,0 +1,15 @@
+Veegradar Register: Regular, Bold, Bold Italic (WOFF2)
+
+Derived from TeX Gyre Pagella by B. Jackowski, J.M. Nowacki et al. (GUST e-foundry),
+https://www.gust.org.pl/projects/e-foundry/tex-gyre/pagella
+Licence: GUST Font License, see GUST-FONT-LICENSE.txt.
+
+Changes: reduced to Latin characters and punctuation, converted to WOFF2, renamed as the
+licence requests. Letter shapes are unchanged.
+
+Files:
+  veegradar-register-regular.woff2
+  veegradar-register-bold.woff2
+  veegradar-register-bolditalic.woff2
+
+The letters in the Veegradar wordmark are outlines of the Bold, spaced by hand.
