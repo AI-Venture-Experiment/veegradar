@@ -11,7 +11,7 @@
   var showAllBtn=document.getElementById('vd-show-all');
   var initialLimit=15;
   var showAll=false;
-  function cellLock(){var s=document.createElement('span');s.className='lock';s.textContent='alleen leden';return s;}
+  function sourcedSummary(){var s=document.createElement('span');s.className='sourced-summary';s.textContent='Leverancier, waarde en bron in de levering — bron TenderNed CC-0';return s;}
   function buildRow(r){
     var tr=document.createElement('tr');
     if(r.sample) tr.className='sample';
@@ -25,14 +25,17 @@
     var td4=document.createElement('td');var qq=document.createElement('span');qq.className='quarter';qq.textContent=r.expiry_quarter;td4.appendChild(qq);
     if(r.expiry_basis_label){var bd=document.createElement('div');bd.className='small';bd.textContent=r.expiry_basis_label;td4.appendChild(bd);}
     if(r.successor_status){var sd=document.createElement('div');var sb=document.createElement('span');sb.className='badge successor';sb.textContent=r.successor_status;if(r.successor_notice_id){sb.setAttribute('data-successor-notice',r.successor_notice_id);}sd.appendChild(sb);td4.appendChild(sd);}
-    var td5=document.createElement('td');
-    if(r.sample){td5.textContent=r.incumbent||'';}else{td5.appendChild(cellLock());}
-    var td6=document.createElement('td');td6.className='num';
-    if(r.sample){td6.textContent=r.value_text||'—';}else{td6.appendChild(cellLock());}
-    var td7=document.createElement('td');
-    if(r.sample&&r.source_url){var a=document.createElement('a');a.href=r.source_url;a.target='_blank';a.rel='noopener';a.textContent='TenderNed ↗';td7.appendChild(a);}
-    else{td7.appendChild(cellLock());}
-    tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);tr.appendChild(td4);tr.appendChild(td5);tr.appendChild(td6);tr.appendChild(td7);
+    tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);tr.appendChild(td4);
+    if(r.sample){
+      var td5=document.createElement('td');td5.textContent=r.incumbent||'';
+      var td6=document.createElement('td');td6.className='num';td6.textContent=r.value_text||'—';
+      var td7=document.createElement('td');
+      if(r.source_url){var a=document.createElement('a');a.href=r.source_url;a.target='_blank';a.rel='noopener';a.textContent='TenderNed ↗';td7.appendChild(a);}
+      tr.appendChild(td5);tr.appendChild(td6);tr.appendChild(td7);
+    }else{
+      var lk=document.createElement('td');lk.className='locked-summary';lk.colSpan=3;
+      lk.appendChild(sourcedSummary());tr.appendChild(lk);
+    }
     return tr;
   }
   function render(){
@@ -69,5 +72,52 @@
     var el=document.getElementById(id);
     if(el){el.addEventListener('input',resetAndRender);el.addEventListener('change',resetAndRender);}
   });
+  render();
+})();
+
+/* Homepage hero: 5-row public-sample explorer. Reads only #hero-proof-data
+   (the 5 public sample rows), one search field, instant client-side filtering
+   on buyer/title/incumbent, accessible status count. */
+(function(){
+  var dataEl=document.getElementById('hero-proof-data');
+  var q=document.getElementById('hero-proof-q');
+  var out=document.getElementById('hero-proof-results');
+  var count=document.getElementById('hero-proof-count');
+  if(!dataEl||!q||!out) return;
+  var rows=[];
+  try{rows=JSON.parse(dataEl.textContent);}catch(err){rows=[];}
+  if(!rows.length) return;
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+  function heroProofMatches(row,term){
+    return (row.buyer+' '+row.title+' '+row.incumbent).toLowerCase().indexOf(term)>-1;
+  }
+  function render(){
+    var term=(q.value||'').trim().toLowerCase();
+    var found=rows.filter(function(r){return heroProofMatches(r,term);});
+    if(count) count.textContent=found.length+' van '+rows.length+' openbare voorbeelden';
+    out.textContent='';
+    found.forEach(function(r){
+      var row=el('article','hero-proof-row');
+      row.appendChild(el('span','hero-proof-quarter',r.expiry_quarter));
+      row.appendChild(el('h3','hero-proof-buyer',r.buyer));
+      row.appendChild(el('p','hero-proof-contract',r.title));
+      var data=el('div','hero-proof-data');
+      var inc=el('div');
+      inc.appendChild(el('span','','Huidige leverancier'));
+      inc.appendChild(document.createTextNode(r.incumbent||'—'));
+      var val=el('div','hero-proof-value');
+      val.appendChild(el('span','','Contractwaarde'));
+      val.appendChild(document.createTextNode(r.value_text||'—'));
+      data.appendChild(inc);data.appendChild(val);row.appendChild(data);
+      if(r.source_url){
+        var a=el('a','hero-proof-source','Controleer op TenderNed ↗');
+        a.href=r.source_url;a.target='_blank';a.rel='noopener';
+        row.appendChild(a);
+      }
+      out.appendChild(row);
+    });
+    if(!found.length) out.appendChild(el('p','hero-proof-empty','Geen openbaar voorbeeld gevonden. Pas de zoekterm aan.'));
+  }
+  q.addEventListener('input',render);
   render();
 })();

@@ -790,3 +790,271 @@ footer.footer {
   .final { color: #000; }
   footer.footer { margin-top: 0; padding: 10px 0 0; }
 }
+
+/* Homepage: merged lock cell with generic sourced summary. */
+.locked-summary {
+  color: var(--vg-muted);
+  font: 13px/1.45 var(--vg-font-ui);
+}
+.sourced-summary {
+  display: inline-block;
+  padding: .12rem .42rem;
+  border: 1px solid var(--vg-rule);
+  font-family: var(--vg-font-data);
+  font-size: .75rem;
+  letter-spacing: .02em;
+}
+
+/* Homepage hero: 5-row public-sample explorer.
+   Desktop: beside the hero copy in column 2; the stat cards move below both
+   columns. Mobile (<=960px): single column in DOM order, i.e. hero intro,
+   then the explorer, then the stat cards. Scoped with .hero-copy/.hero-proof
+   and the sibling selector so other pages with a .hero are untouched. */
+.hero-copy {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+}
+.hero-proof {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  min-width: 0;
+}
+.hero-proof ~ .stats {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+.hero-proof-shell {
+  border: 2px solid var(--vg-ink);
+  background: var(--vg-paper-raised);
+}
+.hero-proof-head {
+  padding: 16px 18px 12px;
+  background: var(--vg-paper-sunk);
+  border-bottom: 1px solid var(--vg-ink);
+}
+.hero-proof-label {
+  margin: 0 0 8px;
+  color: var(--vg-olive);
+  font: 700 .7rem/1.4 var(--vg-font-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.hero-proof-title {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+#hero-proof-q {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid var(--vg-ink);
+  border-radius: 0;
+  background: var(--vg-paper-raised);
+  color: var(--vg-ink);
+  font: 15px/1.4 var(--vg-font-ui);
+}
+.hero-proof-hint {
+  margin: 7px 0 0;
+  color: var(--vg-muted);
+  font: 12px/1.5 var(--vg-font-ui);
+}
+.hero-proof-count {
+  margin: 0;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--vg-rule);
+  color: var(--vg-muted);
+  font: 12px/1.5 var(--vg-font-data);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+#hero-proof-results {
+  font-family: var(--vg-font-ui);
+}
+.hero-proof-row {
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--vg-rule);
+}
+.hero-proof-row:last-child {
+  border-bottom: 0;
+}
+.hero-proof-buyer {
+  margin: 0;
+  font-size: .9375rem;
+  line-height: 1.35;
+}
+.hero-proof-quarter {
+  float: right;
+  margin-left: 8px;
+  color: var(--vg-accent-dark);
+  font: 700 .75rem/1.4 var(--vg-font-data);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.hero-proof-contract {
+  margin: 3px 0 10px;
+  color: var(--vg-muted);
+  font-size: .75rem;
+  line-height: 1.4;
+}
+.hero-proof-data {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  font-size: .8125rem;
+}
+.hero-proof-data span {
+  display: block;
+  color: var(--vg-muted);
+  font-size: .625rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.hero-proof-value {
+  text-align: right;
+  font-family: var(--vg-font-data);
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+.hero-proof-source {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.hero-proof-empty {
+  padding: 22px 18px;
+  margin: 0;
+  font: 14px/1.5 var(--vg-font-ui);
+}
+.hero-proof-foot {
+  margin: 0;
+  padding: 10px 18px;
+  border-top: 1px solid var(--vg-ink);
+  background: var(--vg-paper-sunk);
+  color: var(--vg-muted);
+  font: 11px/1.4 var(--vg-font-ui);
+}
+@media (max-width: 960px) {
+  .hero-copy,
+  .hero-proof {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: start;
+  }
+  .hero-proof ~ .stats {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+@media print {
+  .hero-proof {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Post-gate ledger typography and accessibility upgrade (TASK-057).
+ * Token names use the canonical --vg-* set (staged/brand/brand-tokens.css).
+ * Scoped to .tablewrap--register so the 2-4 column aggregate tables are not
+ * widened into a 780px canvas. Rows stay real table rows (no cards).
+ * ------------------------------------------------------------------ */
+
+/* (a) Right-aligned tabular numerals: values and the numeric header cell. */
+.toolbar,
+.tablewrap table {
+  font-family: var(--vg-font-ui);
+}
+.num,
+.quarter,
+.stat b,
+.price,
+.count {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.tablewrap td.num,
+.tablewrap th.num,
+.tablewrap--register th:nth-child(6) {
+  font-family: var(--vg-font-data);
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* (b) Every ledger scroll region is a labelled, keyboard-focusable region. */
+.tablewrap {
+  overscroll-behavior-inline: contain;
+  scrollbar-color: var(--vg-accent) var(--vg-paper-sunk);
+  scrollbar-width: thin;
+}
+.tablewrap:focus-visible {
+  outline: var(--vg-focus);
+  outline-offset: 3px;
+}
+
+/* (c) Mobile keeps the 780px seven-column canvas, pins the buyer column with
+ * opaque backgrounds and shows a compact scroll cue. No card conversion.
+ * (d) Filter controls span the full mobile width. */
+@media (max-width: 600px) {
+  .tablewrap--register {
+    background:
+      linear-gradient(to left, rgba(23,21,15,.16), transparent 18px) right / 18px 100% no-repeat,
+      var(--vg-paper-raised);
+  }
+  .tablewrap--register table {
+    width: 780px;
+    min-width: 780px;
+    table-layout: fixed;
+  }
+  .tablewrap--register th:first-child,
+  .tablewrap--register td:first-child {
+    position: sticky;
+    left: 0;
+    width: 176px;
+    min-width: 176px;
+    max-width: 176px;
+    border-right: 2px solid var(--vg-ink);
+    background: var(--vg-paper-raised);
+    overflow-wrap: anywhere;
+  }
+  .tablewrap--register th:first-child {
+    z-index: 3;
+    background: var(--vg-paper-sunk);
+  }
+  .tablewrap--register td:first-child { z-index: 2; }
+  .tablewrap--register tr.sample td:first-child { background: #EDF0E4; }
+  .tablewrap--register tbody tr:hover td:first-child { background: #F1EDDF; }
+  .tablewrap--register th:nth-child(n+2),
+  .tablewrap--register td:nth-child(n+2) {
+    width: 100px;
+    overflow-wrap: anywhere;
+  }
+  .tablewrap .small { font-size: .74rem; }
+  .sampleflag { letter-spacing: .05em; }
+
+  .wrap { padding-inline: 16px; }
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .toolbar input,
+  .toolbar select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+  .toolbar #vd-cat { flex-basis: 100%; }
+  .count {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media print {
+  .tablewrap--register table {
+    width: auto;
+    min-width: 0;
+    table-layout: auto;
+  }
+}
